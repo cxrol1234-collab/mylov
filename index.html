@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Fabrício ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fad0c4 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            text-align: center;
+            z-index: 10;
+            border: 2px solid #fff;
+            max-width: 350px;
+            position: relative;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .foto-container {
+            width: 100%;
+            height: 200px;
+            background-color: #eee;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 3px solid #ffdeeb;
+        }
+
+        .foto-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        strong {
+            color: #ff4d6d;
+        }
+
+        /* Estilo dos Botões */
+        .botoes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #btn-sim {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        #btn-nao {
+            background-color: #e0e0e0;
+            color: #666;
+        }
+
+        /* Corações */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) translateX(30px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Para o Fabrício ❤️</h1>
+        
+        <div class="foto-container">
+            <img src="foto.jpg" alt="Nossa Foto">
+        </div>
+
+        <p>Obrigada por me aguentar mesmo quando eu tô insuportável. <strong>Te amo!</strong> ❤️</p>
+        
+        <div class="interacao">
+            <p style="font-weight: bold; color: #d63384;">Você me ama?</p>
+            <div class="botoes">
+                <button id="btn-sim" onclick="respostaPositiva()">SIM!</button>
+                <button id="btn-nao" onmouseover="fugir()">NÃO</button>
+            </div>
+        </div>
+
+        <p style="font-size: 0.8rem; color: #bbb; margin-top: 25px;">
+            <code>if (amor == true) { return "Infinito"; }</code>
+        </p>
+    </div>
+
+    <script>
+        // Função para o botão NÃO fugir
+        function fugir() {
+            const btnNao = document.getElementById('btn-nao');
+            const x = Math.random() * (window.innerWidth - btnNao.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNao.offsetHeight);
+            
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+        }
+
+        // Função para o botão SIM
+        function respostaPositiva() {
+            alert("Eu já sabia! Te amo demais! 😍❤️");
+        }
+
+        // Corações flutuantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const hearts = ['❤️', '💖', '💕', '✨'];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            const duration = Math.random() * 3 + 3; 
+            heart.style.animationDuration = duration + "s";
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            heart.style.fontSize = Math.random() * 15 + 15 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        setInterval(createHeart, 350);
+    </script>
+</body>
+</html>
